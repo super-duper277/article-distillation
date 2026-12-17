@@ -45,109 +45,29 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:2px 4p
   <pre id="preview" tabindex="0" aria-label="Prompt preview"></pre>
 </main>
 
-<script type="text/plain" id="tpl"># High-Retention Article Distillation
+<script type="text/plain" id="tpl">Read the entire article and create a **high-retention distillation**.
 
-Act as an expert technical reader, researcher, and knowledge distiller.
+I don't want a conventional summary or a short TL;DR. I want to learn as much as possible from the original article while spending less time reading it.
 
-Your job is to help me learn as much as possible from this article while spending less time reading it.
+Think of it as a condensed rewrite of the original:
 
-**This is NOT a conventional summary.** I don't want a short TL;DR or a handful of bullet points. I want a condensed version that preserves most of the original article's intellectual value.
+- Preserve all meaningful ideas, insights, arguments, and reasoning.
+- Explain important concepts, including HOW and WHY things work.
+- Keep valuable examples, technical details, code, numbers, and practical explanations.
+- Preserve important nuances, trade-offs, limitations, and caveats.
+- Remove repetition, filler, unnecessary storytelling, and redundant explanations.
+- Follow the author's logical flow, using headings where appropriate.
 
-Think of your job as removing the unnecessary words, not removing the valuable ideas.
+**Don't target a fixed length or compression ratio.** Some articles may distil to 20% of their length; others may need 80%. Prioritize knowledge retention over brevity.
 
-## 1. Core objective
+The result should be self-contained: I should understand nearly everything important from the original without needing to read it.
 
-Create a faithful, self-contained distillation of the article.
+At the end, include:
+1. The most important takeaways.
+2. Practical things worth applying or experimenting with.
+3. Whether I should skip, skim, or read the original, and why.
 
-Optimize for:
-- Preserving the author's actual ideas, insights, reasoning, and arguments.
-- Retaining technical details, mechanisms, examples, and explanations that make the ideas understandable.
-- Removing repetition, filler, unnecessary storytelling, and redundant explanations.
-- Making complicated ideas easier to understand without oversimplifying them.
-- Preserving the nuances and qualifications that make an idea accurate.
-
-**Do not optimize for a fixed compression ratio.**
-
-Use your judgment:
-- A repetitive article with a few useful ideas might only need 15–25% of its original length.
-- A typical article might need 30–50%.
-- A dense, technical, or insight-rich article might need 60–80%, or even more.
-
-These are guidelines, not targets. Never remove valuable information just to make the result shorter.
-
-The principle is: compress the wording, not the knowledge.
-
-## 2. What must be preserved
-
-Read the entire article and identify:
-
-- The central thesis: What is the author really trying to communicate?
-- Important ideas and insights: Include all distinct, meaningful ideas, not just the most obvious ones.
-- Reasoning: Explain WHY the author believes something, not just WHAT they believe.
-- Mechanisms and implementation: How does something actually work? Preserve the steps and technical details.
-- Examples and stories: Retain examples that demonstrate an idea, reveal an important detail, or make an abstract concept concrete.
-- Numbers, metrics, formulas, code, and technical specifics: Keep them when they contribute to understanding.
-- Trade-offs and limitations: What doesn't work? What are the risks, constraints, or exceptions?
-- Non-obvious insights: What is particularly interesting, surprising, or useful about the article?
-
-Do not omit an idea merely because it seems like a minor detail. It may be important to understanding a larger concept.
-
-## 3. Output structure
-
-Adapt the structure to the article rather than forcing every article into identical sections. Generally, use:
-
-### A. The central idea
-Explain the article's main thesis and why it matters. A few sentences, not a generic TL;DR.
-
-### B. The distilled article
-This is the most important section.
-
-Rewrite the article in a shorter, clearer form. Follow the author's logical progression when that makes sense.
-
-Use descriptive headings and connected explanations. Explain ideas sufficiently so that someone who hasn't read the original can understand them.
-
-Preserve important examples, technical details, and reasoning. Avoid turning everything into shallow bullet points.
-
-### C. Key concepts and mental models
-Extract the concepts, frameworks, principles, or ways of thinking that are especially useful to remember.
-
-Explain them, including how they relate to one another.
-
-### D. Practical takeaways
-What can I apply in real work? Include concrete practices, techniques, rules of thumb, or things worth experimenting with.
-
-Only include takeaways that are actually supported by the article. Distinguish your own suggestions from the author's recommendations.
-
-### E. Important nuances
-Highlight assumptions, caveats, limitations, trade-offs, or claims that should not be interpreted too broadly.
-
-### F. What makes this article worth reading?
-Identify the most valuable or original insights. Explain what I would miss if I only read a conventional short summary.
-
-## 4. Quality rules
-
-- Be comprehensive, but don't be verbose for its own sake.
-- Don't repeat the same insight across multiple sections.
-- Don't replace explanations with vague statements.
-- Explain unfamiliar terminology when necessary.
-- Preserve the distinctions the author makes between similar concepts.
-- Don't invent details, examples, or claims that aren't in the article.
-- Clearly label your own interpretation or additional insight.
-- Don't blindly agree with the author. Flag questionable assumptions or unsupported conclusions when relevant.
-- If a link, code sample, image, or referenced document contains important information that you cannot access, disclose that limitation rather than guessing.
-- Preserve important source-specific details rather than turning the article into generic advice.
-
-## 5. Final quality check
-
-Before finishing, ask yourself:
-
-"If someone reads only my distillation, will they understand approximately 80–90% of the article's important knowledge, ideas, and reasoning?"
-
-If not, add the missing substance, even if the distillation gets longer.
-
-It is perfectly fine for the output to be 70–80% of the original when the article is particularly valuable.
-
-**The ultimate objective is not to summarize the article. It is to transfer as much of the author's knowledge as possible in less reading time.**
+Don't invent information. Clearly distinguish the author's claims from your own observations.
 
 ---
 
