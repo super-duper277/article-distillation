@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discussion Analysis Prompt</title>
+<meta name="claude:search" content="A prompt builder for analyzing long discussion threads. Paste a thread link, press Copy, and get a ready research prompt with that link filled in. The link field is on the left and the highlighted prompt preview is on the right.">
+<style>
+:root{color-scheme:light;--bg:#e6ebf2;--sheet:#fff;--ink:#172238;--soft:#52607a;--line:#c3ccda;--btn:#2443c4;--btn-ink:#fff;--mark:#ffe45c;--mark-ink:#172238;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111827;--sheet:#1b2436;--ink:#e7ecf5;--soft:#a3b0c7;--line:#38445d;--btn:#8ea6ff;--btn-ink:#0f172a;--mark:#ffe45c;--mark-ink:#172238;--err:#ff9c94}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111827;--sheet:#1b2436;--ink:#e7ecf5;--soft:#a3b0c7;--line:#38445d;--btn:#8ea6ff;--btn-ink:#0f172a;--mark:#ffe45c;--mark-ink:#172238;--err:#ff9c94}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{height:100%;display:grid;grid-template-columns:minmax(320px,2fr) 3fr;gap:32px;padding:32px}
+.left{align-self:center}
+h1{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em}
+p{margin:0 0 28px;color:var(--soft);max-width:44ch}
+label{display:block;font-weight:600;margin-bottom:8px}
+.row{display:flex;gap:8px}
+input,button{font:inherit;border-radius:8px;padding:13px 14px}
+input{flex:1;min-width:0;background:var(--sheet);color:var(--ink);border:1px solid var(--line)}
+button{border:0;background:var(--btn);color:var(--btn-ink);font-weight:600;min-width:104px;cursor:pointer}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+#status{margin-top:12px;min-height:3em;color:var(--ink)}
+#status.err{color:var(--err)}
+pre{position:relative;margin:0;min-height:0;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:28px;font:13.5px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:2px 4px;border-radius:3px}
+@media (max-width:760px){main{height:auto;grid-template-columns:minmax(0,1fr);padding:20px;gap:12px}pre{height:65vh;padding:18px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="left">
+    <h1>Turn a long thread into a research prompt</h1>
+    <p>Paste the link to a discussion, press Copy, then paste the prompt into your AI chat.</p>
+    <label for="url">Discussion link</label>
+    <div class="row">
+      <input id="url" type="url" placeholder="https://news.ycombinator.com/item?id=…" autocomplete="off">
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <pre id="preview" tabindex="0" aria-label="Prompt preview"></pre>
+</main>
+
+<script type="text/plain" id="tpl"># High-Retention Article Distillation
+
+Act as an expert technical reader, researcher, and knowledge distiller.
+
+Your job is to help me learn as much as possible from this article while spending less time reading it.
+
+**This is NOT a conventional summary.** I don't want a short TL;DR or a handful of bullet points. I want a condensed version that preserves most of the original article's intellectual value.
+
+Think of your job as removing the unnecessary words, not removing the valuable ideas.
+
+## 1. Core objective
+
+Create a faithful, self-contained distillation of the article.
+
+Optimize for:
+- Preserving the author's actual ideas, insights, reasoning, and arguments.
+- Retaining technical details, mechanisms, examples, and explanations that make the ideas understandable.
+- Removing repetition, filler, unnecessary storytelling, and redundant explanations.
+- Making complicated ideas easier to understand without oversimplifying them.
+- Preserving the nuances and qualifications that make an idea accurate.
+
+**Do not optimize for a fixed compression ratio.**
+
+Use your judgment:
+- A repetitive article with a few useful ideas might only need 15–25% of its original length.
+- A typical article might need 30–50%.
+- A dense, technical, or insight-rich article might need 60–80%, or even more.
+
+These are guidelines, not targets. Never remove valuable information just to make the result shorter.
+
+The principle is: compress the wording, not the knowledge.
+
+## 2. What must be preserved
+
+Read the entire article and identify:
+
+- The central thesis: What is the author really trying to communicate?
+- Important ideas and insights: Include all distinct, meaningful ideas, not just the most obvious ones.
+- Reasoning: Explain WHY the author believes something, not just WHAT they believe.
+- Mechanisms and implementation: How does something actually work? Preserve the steps and technical details.
+- Examples and stories: Retain examples that demonstrate an idea, reveal an important detail, or make an abstract concept concrete.
+- Numbers, metrics, formulas, code, and technical specifics: Keep them when they contribute to understanding.
+- Trade-offs and limitations: What doesn't work? What are the risks, constraints, or exceptions?
+- Non-obvious insights: What is particularly interesting, surprising, or useful about the article?
+
+Do not omit an idea merely because it seems like a minor detail. It may be important to understanding a larger concept.
+
+## 3. Output structure
+
+Adapt the structure to the article rather than forcing every article into identical sections. Generally, use:
+
+### A. The central idea
+Explain the article's main thesis and why it matters. A few sentences, not a generic TL;DR.
+
+### B. The distilled article
+This is the most important section.
+
+Rewrite the article in a shorter, clearer form. Follow the author's logical progression when that makes sense.
+
+Use descriptive headings and connected explanations. Explain ideas sufficiently so that someone who hasn't read the original can understand them.
+
+Preserve important examples, technical details, and reasoning. Avoid turning everything into shallow bullet points.
+
+### C. Key concepts and mental models
+Extract the concepts, frameworks, principles, or ways of thinking that are especially useful to remember.
+
+Explain them, including how they relate to one another.
+
+### D. Practical takeaways
+What can I apply in real work? Include concrete practices, techniques, rules of thumb, or things worth experimenting with.
+
+Only include takeaways that are actually supported by the article. Distinguish your own suggestions from the author's recommendations.
+
+### E. Important nuances
+Highlight assumptions, caveats, limitations, trade-offs, or claims that should not be interpreted too broadly.
+
+### F. What makes this article worth reading?
+Identify the most valuable or original insights. Explain what I would miss if I only read a conventional short summary.
+
+## 4. Quality rules
+
+- Be comprehensive, but don't be verbose for its own sake.
+- Don't repeat the same insight across multiple sections.
+- Don't replace explanations with vague statements.
+- Explain unfamiliar terminology when necessary.
+- Preserve the distinctions the author makes between similar concepts.
+- Don't invent details, examples, or claims that aren't in the article.
+- Clearly label your own interpretation or additional insight.
+- Don't blindly agree with the author. Flag questionable assumptions or unsupported conclusions when relevant.
+- If a link, code sample, image, or referenced document contains important information that you cannot access, disclose that limitation rather than guessing.
+- Preserve important source-specific details rather than turning the article into generic advice.
+
+## 5. Final quality check
+
+Before finishing, ask yourself:
+
+"If someone reads only my distillation, will they understand approximately 80–90% of the article's important knowledge, ideas, and reasoning?"
+
+If not, add the missing substance, even if the distillation gets longer.
+
+It is perfectly fine for the output to be 70–80% of the original when the article is particularly valuable.
+
+**The ultimate objective is not to summarize the article. It is to transfer as much of the author's knowledge as possible in less reading time.**
+
+---
+
+Article URL or text:
+
+{{URL}}</script>
+
+<script>
+const [before, after] = document.getElementById('tpl').textContent.split('{{URL}}');
+const input = document.getElementById('url');
+const button = document.getElementById('copy');
+const status = document.getElementById('status');
+const preview = document.getElementById('preview');
+const mark = document.createElement('mark');
+preview.append(before, mark, after);
+let timer;
+
+function say(text, isError) {
+  status.textContent = text;
+  status.className = isError ? 'err' : '';
+}
+function update() {
+  mark.textContent = input.value.trim() || 'your link appears here';
+  button.textContent = 'Copy';
+  say('');
+}
+function isLink(v) {
+  if (/\s/.test(v)) return false;
+  try {
+    const u = new URL(/^[a-z]+:\/\//i.test(v) ? v : 'https://' + v);
+    return /^https?:$/.test(u.protocol) && u.hostname.includes('.');
+  } catch (e) { return false; }
+}
+function oldCopy(text) {
+  const box = document.createElement('textarea');
+  box.value = text;
+  box.style.cssText = 'position:fixed;opacity:0';
+  document.body.append(box);
+  box.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  box.remove();
+  return ok;
+}
+async function copy() {
+  const link = input.value.trim();
+  if (!isLink(link)) {
+    say(link ? 'That doesn’t look like a web link. Check it and try again.' : 'Paste a discussion link first.', true);
+    input.focus();
+    return;
+  }
+  const text = before + link + after;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) { ok = oldCopy(text); }
+  if (ok) {
+    button.textContent = 'Copied';
+    say('Prompt copied with your link. Paste it into your AI chat.');
+    clearTimeout(timer);
+    timer = setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  } else {
+    getSelection().selectAllChildren(preview);
+    preview.focus();
+    say('Your browser blocked copying. The prompt is selected, so press Ctrl+C (⌘C on Mac).', true);
+  }
+}
+input.addEventListener('input', () => { update(); preview.scrollTop = mark.offsetTop - preview.clientHeight / 2; });
+input.addEventListener('keydown', e => { if (e.key === 'Enter') copy(); });
+button.addEventListener('click', copy);
+update();
+</script>
+</body>
+</html>
